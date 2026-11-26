@@ -1,5 +1,5 @@
 # solicitudInternacion_back_Csharp
-Incluye los sigujientes conceptos:
+Incluye los siguientes conceptos:
 
 1. Las interfaces, servickos y endpoints necesarios para registrar una solicitud de internación, cargar los documentos necesarios para la dictaminación de las solicitudes de internación elaboradas por los interesados.
 
