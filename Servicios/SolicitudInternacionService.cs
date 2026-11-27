@@ -104,6 +104,47 @@ namespace SolicitudInternacion.Servicios
                 .ToListAsync();
         }
 
+        public async Task<SolicitudInternacionDTO?> ObtenerDetalleSolicitudSoloLecturaAsync(int id)
+        {
+            return await _context.SolicitudInternacions
+                .Where(s => s.IdSolicitudInternacion == id)
+                .AsNoTracking()
+                .Select(s => new SolicitudInternacionDTO
+                {
+                    idSolicitudInternacion = s.IdSolicitudInternacion,
+                    fechaSolicitud = s.FechaSolicitud,
+                    origen = s.Origen,
+                    destino = s.Destino,
+                    correoElectronico = s.CorreoElectronico,
+                    numeroCelular = s.NumeroCelular,
+                    motivoTraslado = s.MotivoTraslado,
+                    descMotivoTraslado = s.MotivoTrasladoNavigation.DescMotivoTraslado,
+                    guiaTraslado = s.GuiaTraslado,
+                    folioReemo = s.FolioReemo,
+                    tipoGanado = s.TipoGanado,
+                    descTipoGanado = s.TipoGanadoNavigation.DescTipoGanado,
+                    hembrasMovilizar = s.HembrasMovilizar,
+                    machosMovilizar = s.MachosMovilizar,
+                    marcaVehiculo = s.MarcaVehiculo,
+                    placasVehiculo = s.PlacasVehiculo,
+                    nombreChofer = s.NombreChofer,
+                    puntosVerificacion = s.PuntosVerificacion,
+                    certificadoMovilizacion = s.CertificadoMovilizacion,
+                    dictamenTb = s.DictamenTb,
+                    dictamenBr = s.DictamenBr,
+                    numeroFlejes = s.NumeroFlejes,
+                    factura = s.Factura,
+                    marcajeCn = s.MarcajeCn,
+                    fechaCaptura = s.FechaCaptura,
+                    statusSolicitud = s.StatusSolicitud,
+                    idUsuario = s.IdUsuario,
+                    nombreSolicitante = _context.CatalogoProductoresUpps
+                        .Where(u => u.ClaveUpp == s.Origen)
+                        .Select(u => $"{u.IdProductorNavigation.NombreProductor} {u.IdProductorNavigation.ApellidoPaternoProductor} {u.IdProductorNavigation.ApellidoMaternoProductor}")
+                        .FirstOrDefault()
+                })
+                .FirstOrDefaultAsync();
+        }
         public async Task<SolicitudInternacionDTO?> ObtenerSolicitudInternacionAsync(int id, string usuario)
         {
 

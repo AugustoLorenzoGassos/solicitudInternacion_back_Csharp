@@ -63,7 +63,37 @@ namespace SolicitudInternacion.Controllers
             {
                 return NotFound(new { mensaje = "No se tiene una sesión de usaurio activa." });
             }
+
             var registroSolicitud = await _solicitudService.ObtenerSolicitudInternacionAsync(id,usuario );
+
+            if (registroSolicitud == null)
+            {
+                return NotFound(new { mensaje = $"No se encontró la solicitud con ID {id}" });
+            }
+
+            var registroProductorOrigen = await _uppService.BuscarPorClaveAsync(registroSolicitud.origen!);
+            var registroProductorDestino = await _uppService.BuscarPorClaveAsync(registroSolicitud.destino!);
+
+            if (registroProductorOrigen == null || registroProductorDestino == null)
+            {
+                return NotFound(new { mensaje = "No se encontró la información de la UPP de Origen o Destino asociada a la solicitud." });
+            }
+
+            var resultado = new DatosSolicitudDTO
+            {
+                solicitud = registroSolicitud,
+                productor = registroProductorOrigen,
+                productorDestino = registroProductorDestino
+            };
+
+            return Ok(resultado);
+        }
+
+        [HttpGet("CerrarTramitePublico/{id:int}")]
+        public async Task<IActionResult> ResumenTramitePublico(int id)
+        {
+            var registroSolicitud = await _solicitudService.ObtenerDetalleSolicitudSoloLecturaAsync(id);
+
             if (registroSolicitud == null)
             {
                 return NotFound(new { mensaje = $"No se encontró la solicitud con ID {id}" });
